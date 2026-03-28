@@ -4,6 +4,37 @@ Demonstrates using the same certificate for both eAPI (HTTPS) and gNMI on Arista
 
 ---
 
+## Prerequisites
+
+Install containerlab:
+
+```bash
+bash -c "$(curl -sL https://get.containerlab.dev)"
+```
+
+If you hit issues with installing containerlab solid docs can be found at [https://containerlab.dev/](https://containerlab.dev/)
+
+Download cEOS-lab 4.30.10M from [arista.com](https://www.arista.com/en/support/software-download) and import it into Docker:
+
+
+```bash
+docker import cEOS64-lab-4.30.10M.tar.xz ceos:4.30.10M
+```
+For more details on docker import see the [docker docs](https://docs.docker.com/reference/cli/docker/image/import/)
+
+>Other EOS versions work, if using a different version, adjust the `image: ceos:4.30.10M` line in the clab topology file accordingly with the tag you use when you do the import.
+
+Install gnmic:
+
+```bash
+bash -c "$(curl -sL https://get-gnmic.openconfig.net)"
+```
+
+if you hit issues with installing gnmic the docs at [https://gnmic.openconfig.net/](https://gnmic.openconfig.net/) are pretty solid.
+
+Once you have the pre-reqs in place you can continue.
+---
+
 ## 1. Generate CA and Device Certificate
 
 ```bash
