@@ -1,0 +1,22 @@
+name: demo
+prefix: ""
+
+mgmt:
+  network: tls-demo-mgmt
+  ipv4-subnet: 172.100.100.0/24
+  ipv6-subnet: ""
+
+topology:
+  nodes:
+    srl:
+      kind: nokia_srlinux
+      image: ghcr.io/nokia/srlinux
+      mgmt-ipv4: 172.100.100.11
+    ceos:
+      kind: arista_ceos
+      image: ceos:4.30.10M
+      startup-config: configs/arista/ceos.cfg
+      mgmt-ipv4: 172.100.100.10
+
+  links:
+    - endpoints: ["srl:e1-1", "ceos:eth1"]
