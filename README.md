@@ -1,4 +1,4 @@
-# Arista EOS — Single TLS Certificate for eAPI & gNMI Demo
+# Arista EOS - Single TLS Certificate for eAPI & gNMI Demo
 
 Demonstrates using the same certificate for both eAPI (HTTPS) and gNMI on Arista cEOS via containerlab.
 
